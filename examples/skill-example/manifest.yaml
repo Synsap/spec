@@ -1,0 +1,57 @@
+name: "@your-username/docker-deployer"
+version: "1.0.0"
+type: skill
+description: >
+  Deploy containerised applications to any major cloud provider.
+  Handles Dockerfile authoring, image building, registry push,
+  and Kubernetes/ECS deployment. Supports AWS, GCP, and Azure.
+
+author:
+  name: "Your Name"
+  url: "https://github.com/your-username"
+license: MIT
+repository: "https://github.com/your-username/my-skills"
+
+platform_versions:
+  claude-code: ">=1.0"
+  codex-cli:   ">=0.8"
+  cursor:      ">=0.40"
+
+permissions:
+  filesystem:
+    access: read-write
+    paths:
+      - "./"
+      - "~/.docker/"
+  shell:
+    enabled: true
+    commands:
+      - "docker"
+      - "kubectl"
+      - "aws"
+      - "gcloud"
+  network:
+    outbound: true
+    domains:
+      - "*.amazonaws.com"
+      - "*.gcr.io"
+      - "registry.hub.docker.com"
+
+triggers:
+  - "deploy"
+  - "docker"
+  - "container"
+  - "kubernetes"
+  - "k8s"
+
+dependencies:
+  skills:
+    "@community/git-workflow": "^1.5"
+
+skill_file: "./SKILL.md"
+
+tags:
+  - devops
+  - docker
+  - kubernetes
+  - deployment

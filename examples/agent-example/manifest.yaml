@@ -1,0 +1,61 @@
+name: "@your-username/fullstack-engineer"
+version: "1.0.0"
+type: agent
+description: >
+  A senior full-stack engineer agent specialising in React, Node.js,
+  PostgreSQL, and AWS. Writes clean, tested, production-ready code.
+  Follows conventional commits and automated release workflows.
+
+author:
+  name: "Your Name"
+  url: "https://github.com/your-username"
+license: MIT
+repository: "https://github.com/your-username/my-agents"
+
+agent_file: "./AGENT.md"
+
+recommended_model: "claude-sonnet-4-6"
+min_context_window: 100000
+
+dependencies:
+
+  prompts:
+    "@your-username/code-reviewer": "^1.0"
+
+  skills:
+    "@your-username/docker-deployer":   "^1.0"
+    "@community/git-workflow":          "^1.5"
+
+  mcp_servers:
+    filesystem:
+      command: "npx"
+      args: ["-y", "@anthropic/mcp-server-filesystem@latest"]
+      env_optional: [ROOT_PATH]
+    github:
+      command: "npx"
+      args: ["-y", "@github/mcp-server@latest"]
+      env_required: [GITHUB_TOKEN]
+
+env:
+  required:
+    GITHUB_TOKEN:
+      description: "GitHub personal access token with repo scope"
+      docs: "https://docs.github.com/en/authentication/creating-a-pat"
+  optional:
+    DATABASE_URL:
+      description: "PostgreSQL connection string"
+      default: "not connected — postgres tools disabled"
+
+platform_target:
+  - claude-code
+  - cursor
+
+platform_versions:
+  claude-code: ">=1.0"
+  cursor:      ">=0.40"
+
+tags:
+  - engineering
+  - fullstack
+  - react
+  - nodejs
